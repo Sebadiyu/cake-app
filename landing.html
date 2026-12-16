@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d5832c" />
+  <title>Claudia Celaibe — Tortas Personalizadas</title>
+  <meta name="description" content="Tortas personalizadas y artesanales en Resistencia, Chaco. Mirá nuestras creaciones y pedí la tuya por WhatsApp." />
+  <link rel="icon" href="claudiaSticker.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Claudia Celaibe" />
+  <meta property="og:title" content="Claudia Celaibe — Tortas Personalizadas" />
+  <meta property="og:description" content="Tortas artesanales por encargo en Resistencia, Chaco 🎂" />
+  <meta property="og:image" content="claudiaTarjeta.png" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+  <style>
+    body { background: var(--cream); }
+    .hero {
+      text-align:center; padding:40px 22px 30px; border-bottom:3px double var(--caramel);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(233,169,79,.14), transparent 50%),
+        radial-gradient(circle at 85% 20%, rgba(110,139,78,.12), transparent 45%),
+        var(--cream);
+    }
+    .hero img.logo { width:132px; height:132px; border-radius:50%; margin:0 auto 10px; box-shadow:var(--shadow); }
+    .hero .nombre { font-family:"Pacifico",cursive; font-size:38px; color:var(--ink); line-height:1.05; }
+    .hero .tag { margin-top:4px; font-size:11px; font-weight:800; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-soft); }
+    .hero .pitch { max-width:440px; margin:14px auto 0; color:var(--cocoa); font-size:15.5px; }
+    .hero .cta { margin-top:18px; }
+    .wa-btn {
+      display:inline-flex; align-items:center; gap:8px; background:#25D366; color:#fff;
+      font-weight:800; font-size:15px; padding:12px 22px; border-radius:999px;
+      box-shadow:0 5px 14px rgba(37,211,102,.35); font-family:"Nunito",sans-serif;
+    }
+    .wa-btn:hover { background:#1fb757; }
+
+    main { max-width:920px; }
+    .sec-title { text-align:center; font-family:"Playfair Display",serif; font-weight:700; font-size:26px;
+      color:var(--cocoa-dark); margin:8px 0 20px; }
+
+    .galeria { display:grid; grid-template-columns:1fr; gap:16px; }
+    @media (min-width:560px){ .galeria { grid-template-columns:1fr 1fr; } }
+    @media (min-width:860px){ .galeria { grid-template-columns:1fr 1fr 1fr; } }
+
+    .torta { background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius);
+      box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;
+      transition:transform .18s ease, box-shadow .18s ease; }
+    .torta:hover { transform:translateY(-3px); box-shadow:var(--shadow-hover); }
+    .torta .foto { aspect-ratio:4/3; background:var(--cream-dark) center/cover no-repeat; position:relative; }
+    .torta .foto.destacada::after { content:"★ Destacada"; position:absolute; top:10px; left:10px;
+      background:rgba(213,131,44,.95); color:#fff; font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; }
+    .torta .foto.ph { display:flex; align-items:center; justify-content:center; font-size:46px; color:var(--caramel-light); }
+    .torta .info { padding:14px 16px 16px; display:flex; flex-direction:column; flex:1; }
+    .torta .info h3 { font-family:"Playfair Display",serif; font-size:19px; color:var(--ink); }
+    .torta .info p { margin:5px 0 0; font-size:13.5px; color:var(--ink-soft); flex:1; }
+    .torta .precio { margin-top:10px; font-weight:800; color:var(--caramel-dark); font-size:16px; }
+    .torta .consultar { margin-top:12px; justify-content:center; font-size:14px; padding:9px; }
+
+    .vacio { text-align:center; color:var(--ink-soft); padding:40px 20px; background:var(--card);
+      border:1.5px dashed var(--line); border-radius:var(--radius); }
+
+    .contacto { text-align:center; padding:30px 20px; border-top:1px solid var(--line); margin-top:10px; }
+    .contacto .redes { display:flex; justify-content:center; gap:18px; margin-top:10px; flex-wrap:wrap; }
+    .contacto a { font-weight:700; color:var(--caramel-dark); }
+    .contacto .lugar { font-size:13px; color:var(--ink-soft); margin-top:8px; }
+
+    .wa-float { position:fixed; right:18px; bottom:18px; z-index:30; width:56px; height:56px; border-radius:50%;
+      background:#25D366; display:flex; align-items:center; justify-content:center; font-size:28px;
+      box-shadow:0 6px 16px rgba(37,211,102,.45); }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <img class="logo" src="claudiaSticker.png" alt="Claudia Celaibe" />
+    <div class="nombre">Claudia Celaibe</div>
+    <div class="tag">Tortas Personalizadas</div>
+    <p class="pitch">Tortas artesanales hechas con amor para tus momentos especiales. Cumpleaños, eventos y antojos — a tu gusto. 🎂</p>
+    <div class="cta">
+      <a class="wa-btn" id="wa-hero" target="_blank" rel="noopener">💬 Pedí la tuya por WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="sec-title">Nuestras creaciones</div>
+    <div id="galeria" class="galeria"></div>
+  </main>
+
+  <footer class="contacto">
+    <div style="font-family:'Pacifico',cursive;font-size:22px;color:var(--cocoa)">¡Te esperamos!</div>
+    <div class="redes">
+      <a id="wa-foot" target="_blank" rel="noopener">💬 WhatsApp 362 4 680372</a>
+      <a href="https://instagram.com/claudiananycycelaibe" target="_blank" rel="noopener">📷 @claudiananycycelaibe</a>
+    </div>
+    <div class="lugar">📍 Resistencia, Chaco · Argentina</div>
+  </footer>
+
+  <a class="wa-float" id="wa-float" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+
+  <script src="assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (function () {
+    "use strict";
+    var WA = "5493624680372";
+    var waBase = "https://wa.me/" + WA;
+    var waGeneric = waBase + "?text=" + encodeURIComponent("¡Hola Claudia! Quiero consultar por una torta 🎂");
+    document.getElementById("wa-hero").href = waGeneric;
+    document.getElementById("wa-foot").href = waGeneric;
+    document.getElementById("wa-float").href = waGeneric;
+
+    var gal = document.getElementById("galeria");
+    var cfg = window.TC_CONFIG || {};
+    var money = new Intl.NumberFormat("es-AR", { style:"currency", currency:"ARS", maximumFractionDigits:0 });
+    function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+    function vacio(txt){ gal.innerHTML = '<div class="vacio" style="grid-column:1/-1">'+txt+'</div>'; }
+
+    if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) { vacio("Pronto vas a ver acá nuestras creaciones 🎂"); return; }
+    var db;
+    try { db = supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY); }
+    catch (e) { vacio("Pronto vas a ver acá nuestras creaciones 🎂"); return; }
+
+    vacio("Cargando…");
+    db.from("vitrina").select("*").eq("visible", true)
+      .order("destacada", { ascending:false }).order("orden", { ascending:true }).order("created_at", { ascending:false })
+      .then(function(res){
+        if (res.error) { vacio("Pronto vas a ver acá nuestras creaciones 🎂"); return; }
+        var items = res.data || [];
+        if (!items.length) { vacio("Pronto vas a ver acá nuestras creaciones 🎂"); return; }
+        gal.innerHTML = items.map(function(t){
+          var waT = waBase + "?text=" + encodeURIComponent('¡Hola Claudia! Me interesa la torta "'+(t.nombre||"")+'" 🎂');
+          var foto = t.imagen_url
+            ? '<div class="foto'+(t.destacada?" destacada":"")+'" style="background-image:url('+esc(t.imagen_url)+')"></div>'
+            : '<div class="foto ph'+(t.destacada?" destacada":"")+'">🎂</div>';
+          return '<article class="torta">'+foto+
+            '<div class="info"><h3>'+esc(t.nombre)+'</h3>'+
+              (t.descripcion?'<p>'+esc(t.descripcion)+'</p>':'<p></p>')+
+              (t.precio?'<div class="precio">'+money.format(Number(t.precio))+'</div>':'')+
+              '<a class="btn consultar" href="'+waT+'" target="_blank" rel="noopener">Consultar</a>'+
+            '</div></article>';
+        }).join("");
+      });
+  })();
+  </script>
+</body>
+</html>

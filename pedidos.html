@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d5832c" />
+  <title>Pedidos — Claudia Celaibe</title>
+  <link rel="icon" href="claudiaSticker.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Claudia Celaibe" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    main { max-width: 680px; }
+
+    .page-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px;
+    }
+    .page-head h1 { font-size: 26px; color: var(--cocoa-dark); }
+
+    /* Filtros */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .chip {
+      cursor: pointer; border: 1.5px solid var(--line); background: var(--card);
+      color: var(--ink-soft); font-weight: 700; font-size: 13px;
+      padding: 7px 14px; border-radius: 999px; transition: all .15s;
+    }
+    .chip.active { background: var(--caramel); color: #fff; border-color: var(--caramel); }
+
+    /* Estados / avisos */
+    .notice {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+      padding: 26px; text-align: center; color: var(--ink-soft); box-shadow: var(--shadow);
+    }
+    .notice.error { border-color: #e6b9a3; background: #fbeee6; color: #9a4a22; }
+    .notice strong { color: var(--ink); }
+
+    /* Tarjeta de pedido */
+    .order {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 16px 16px 14px; margin-bottom: 12px;
+    }
+    .order .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .order .cliente { font-family: "Playfair Display", serif; font-weight: 700; font-size: 19px; color: var(--ink); }
+    .order .fecha {
+      flex: 0 0 auto; text-align: right; font-size: 12px; font-weight: 700; color: var(--cocoa);
+      background: var(--cream-dark); padding: 5px 10px; border-radius: 10px; white-space: nowrap;
+    }
+    .order .fecha .rel { display: block; font-size: 10.5px; font-weight: 700; margin-top: 1px; }
+    .order .fecha.atrasado { background: #fbe0d6; color: #a63a16; }
+    .order .fecha.hoy { background: #d5832c; color: #fff; }
+    .order .desc { color: var(--ink-soft); font-size: 14px; margin: 8px 0 10px; white-space: pre-wrap; }
+
+    .order .plata { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13.5px; margin-bottom: 10px; }
+    .order .plata b { color: var(--ink); }
+    .order .plata .saldo { color: var(--caramel-dark); font-weight: 800; }
+
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badge {
+      cursor: pointer; user-select: none; font-size: 12px; font-weight: 800;
+      padding: 5px 11px; border-radius: 999px; border: 1.5px solid transparent;
+    }
+    .badge small { font-weight: 700; opacity: .7; }
+    .b-pendiente { background: #f4ece1; color: #8a6a4a; }
+    .b-senado    { background: #fcefd4; color: #9a6a12; }
+    .b-pagado    { background: #e7f1dc; color: #4e6b32; }
+    .b-proceso   { background: #fcefd4; color: #9a6a12; }
+    .b-listo     { background: #fde6cf; color: #a6631c; }
+    .b-entregado { background: #e7f1dc; color: #4e6b32; }
+
+    .order .acciones { display: flex; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+    .order .acciones button, .order .acciones a {
+      flex: 1; text-align: center; cursor: pointer; font-family: "Nunito", sans-serif;
+      font-weight: 700; font-size: 13px; padding: 8px; border-radius: 10px;
+      border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    }
+    .order .acciones .wa { color: #1a7a3c; border-color: #bfe0c6; }
+    .order .acciones .del { color: #a6341c; border-color: #e6bdb0; }
+    .order .acciones button:hover, .order .acciones a:hover { border-color: var(--caramel); }
+
+    /* FAB */
+    .fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 20;
+      width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
+      background: var(--caramel); color: #fff; font-size: 30px; line-height: 1;
+      box-shadow: 0 6px 16px rgba(166,99,28,.4);
+    }
+    .fab:hover { background: var(--caramel-dark); }
+
+    /* Modal */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(68,62,55,.5); z-index: 30;
+      display: none; align-items: flex-start; justify-content: center; padding: 20px; overflow-y: auto;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--cream); border-radius: var(--radius); width: 100%; max-width: 480px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.25); margin: auto;
+    }
+    .modal header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 20px; border-bottom: 2px solid var(--caramel);
+    }
+    .modal header h2 { font-size: 21px; color: var(--cocoa-dark); }
+    .modal header .x { cursor: pointer; font-size: 26px; color: var(--ink-soft); border: none; background: none; }
+    .modal .body { padding: 18px 20px; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink-soft); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
+    .field input, .field textarea, .field select {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px;
+      font-family: "Nunito", sans-serif; font-size: 15px; background: #fff; color: var(--ink);
+    }
+    .field textarea { min-height: 62px; resize: vertical; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .modal footer { display: flex; gap: 10px; padding: 0 20px 20px; }
+    .modal footer .btn { flex: 1; justify-content: center; }
+    .req { color: var(--caramel); }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html" class="back">‹ Volver al inicio</a>
+  </div>
+
+  <main>
+    <div class="page-head">
+      <h1>📋 Pedidos</h1>
+      <button class="btn" onclick="abrirForm()">+ Nuevo</button>
+    </div>
+
+    <div class="filters" id="filtros">
+      <span class="chip active" data-f="activos">Por entregar</span>
+      <span class="chip" data-f="todos">Todos</span>
+      <span class="chip" data-f="entregado">Entregados</span>
+    </div>
+
+    <div id="lista"></div>
+  </main>
+
+  <button class="fab" onclick="abrirForm()" title="Nuevo pedido">+</button>
+
+  <!-- Modal -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <header>
+        <h2 id="modal-titulo">Nuevo pedido</h2>
+        <button class="x" onclick="cerrarForm()">×</button>
+      </header>
+      <div class="body">
+        <input type="hidden" id="f-id" />
+        <div class="field">
+          <label>Clienta <span class="req">*</span></label>
+          <input id="f-cliente" type="text" placeholder="Nombre de la clienta" />
+        </div>
+        <div class="field">
+          <label>WhatsApp</label>
+          <input id="f-telefono" type="text" placeholder="362 4 680372" />
+        </div>
+        <div class="field">
+          <label>Torta / detalle</label>
+          <textarea id="f-descripcion" placeholder="Sabor, relleno, tamaño, tema de decoración..."></textarea>
+        </div>
+        <div class="field">
+          <label>Fecha de entrega</label>
+          <input id="f-fecha" type="date" />
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Total $</label>
+            <input id="f-total" type="number" min="0" step="any" placeholder="0" />
+          </div>
+          <div class="field">
+            <label>Seña $</label>
+            <input id="f-sena" type="number" min="0" step="any" placeholder="0" />
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Estado de pago</label>
+            <select id="f-estado-pago">
+              <option value="pendiente">Pendiente</option>
+              <option value="senado">Señado</option>
+              <option value="pagado">Pagado</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Estado de entrega</label>
+            <select id="f-estado-entrega">
+              <option value="pendiente">Pendiente</option>
+              <option value="en_proceso">En proceso</option>
+              <option value="listo">Listo</option>
+              <option value="entregado">Entregado</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Notas</label>
+          <textarea id="f-notas" placeholder="Observaciones..."></textarea>
+        </div>
+      </div>
+      <footer>
+        <button class="btn ghost" onclick="cerrarForm()">Cancelar</button>
+        <button class="btn" id="btn-guardar" onclick="guardar()">Guardar</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    var lista = document.getElementById("lista");
+    var cfg = window.TC_CONFIG || {};
+    var db = null;
+    var pedidos = [];
+    var filtro = "activos";
+
+    // ---- Guardas de configuración ----
+    if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
+      lista.innerHTML = '<div class="notice error">Falta configurar la conexión a Supabase en <strong>assets/js/config.js</strong>.</div>';
+      return;
+    }
+    try {
+      db = supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+    } catch (e) {
+      lista.innerHTML = '<div class="notice error">No se pudo iniciar Supabase: ' + e.message + '</div>';
+      return;
+    }
+
+    // ---- Utilidades ----
+    var money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
+    function fmtMoney(n) { return money.format(Number(n) || 0); }
+
+    function fmtFecha(iso) {
+      if (!iso) return { txt: "Sin fecha", cls: "", rel: "" };
+      var d = new Date(iso + "T00:00:00");
+      var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+      var dias = Math.round((d - hoy) / 86400000);
+      var txt = d.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit" });
+      var cls = "", rel = "";
+      if (dias < 0) { cls = "atrasado"; rel = "atrasado"; }
+      else if (dias === 0) { cls = "hoy"; rel = "¡hoy!"; }
+      else if (dias === 1) { rel = "mañana"; }
+      else if (dias <= 7) { rel = "en " + dias + " días"; }
+      return { txt: txt, cls: cls, rel: rel };
+    }
+
+    function waLink(tel) {
+      if (!tel) return null;
+      var d = String(tel).replace(/\D/g, "");
+      if (!d) return null;
+      if (d.indexOf("54") !== 0) d = "549" + d;
+      return "https://wa.me/" + d;
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    var LBL_PAGO = { pendiente: "Pendiente", senado: "Señado", pagado: "Pagado" };
+    var CLS_PAGO = { pendiente: "b-pendiente", senado: "b-senado", pagado: "b-pagado" };
+    var NEXT_PAGO = { pendiente: "senado", senado: "pagado", pagado: "pendiente" };
+
+    var LBL_ENT = { pendiente: "Pendiente", en_proceso: "En proceso", listo: "Listo", entregado: "Entregado" };
+    var CLS_ENT = { pendiente: "b-pendiente", en_proceso: "b-proceso", listo: "b-listo", entregado: "b-entregado" };
+    var NEXT_ENT = { pendiente: "en_proceso", en_proceso: "listo", listo: "entregado", entregado: "pendiente" };
+
+    // ---- Cargar ----
+    function cargar() {
+      lista.innerHTML = '<div class="notice">Cargando pedidos…</div>';
+      db.from("pedidos").select("*").order("fecha_entrega", { ascending: true, nullsFirst: false })
+        .then(function (res) {
+          if (res.error) throw res.error;
+          pedidos = res.data || [];
+          render();
+        })
+        .catch(function (err) {
+          lista.innerHTML = '<div class="notice error"><strong>No se pudieron cargar los pedidos.</strong><br>' +
+            esc(err.message || err) + '<br><br>¿Ya corriste el SQL de la tabla <strong>pedidos</strong> en Supabase?</div>';
+        });
+    }
+
+    function pasaFiltro(p) {
+      if (filtro === "todos") return true;
+      if (filtro === "entregado") return p.estado_entrega === "entregado";
+      return p.estado_entrega !== "entregado"; // activos
+    }
+
+    function render() {
+      var items = pedidos.filter(pasaFiltro);
+      if (!items.length) {
+        lista.innerHTML = '<div class="notice">No hay pedidos para mostrar.<br>Tocá <strong>+ Nuevo</strong> para cargar el primero. 🎂</div>';
+        return;
+      }
+      lista.innerHTML = items.map(cardHTML).join("");
+    }
+
+    function cardHTML(p) {
+      var f = fmtFecha(p.fecha_entrega);
+      var saldo = (Number(p.total) || 0) - (Number(p.sena) || 0);
+      var wa = waLink(p.telefono);
+      return '' +
+        '<div class="order">' +
+          '<div class="top">' +
+            '<div class="cliente">' + esc(p.cliente) + '</div>' +
+            '<div class="fecha ' + f.cls + '">' + f.txt + (f.rel ? '<span class="rel">' + f.rel + '</span>' : '') + '</div>' +
+          '</div>' +
+          (p.descripcion ? '<div class="desc">' + esc(p.descripcion) + '</div>' : '') +
+          '<div class="plata">' +
+            '<span>Total: <b>' + fmtMoney(p.total) + '</b></span>' +
+            '<span>Seña: <b>' + fmtMoney(p.sena) + '</b></span>' +
+            '<span class="saldo">Saldo: ' + fmtMoney(saldo) + '</span>' +
+          '</div>' +
+          '<div class="badges">' +
+            '<span class="badge ' + (CLS_PAGO[p.estado_pago] || "b-pendiente") + '" onclick="ciclar(' + p.id + ',\'pago\')">' +
+              '💳 ' + (LBL_PAGO[p.estado_pago] || p.estado_pago) + ' <small>▸</small></span>' +
+            '<span class="badge ' + (CLS_ENT[p.estado_entrega] || "b-pendiente") + '" onclick="ciclar(' + p.id + ',\'entrega\')">' +
+              '📦 ' + (LBL_ENT[p.estado_entrega] || p.estado_entrega) + ' <small>▸</small></span>' +
+          '</div>' +
+          '<div class="acciones">' +
+            (wa ? '<a class="wa" href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a>' : '') +
+            '<button onclick="editar(' + p.id + ')">Editar</button>' +
+            '<button class="del" onclick="borrar(' + p.id + ')">Eliminar</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // ---- Ciclar estado con un toque ----
+    window.ciclar = function (id, cual) {
+      var p = pedidos.find(function (x) { return x.id === id; });
+      if (!p) return;
+      var campo = cual === "pago" ? "estado_pago" : "estado_entrega";
+      var next = cual === "pago" ? NEXT_PAGO[p.estado_pago] : NEXT_ENT[p.estado_entrega];
+      var upd = {}; upd[campo] = next;
+      p[campo] = next; render(); // optimista
+      db.from("pedidos").update(upd).eq("id", id).then(function (res) {
+        if (res.error) { alert("No se pudo actualizar: " + res.error.message); cargar(); }
+      });
+    };
+
+    // ---- Formulario ----
+    var overlay = document.getElementById("overlay");
+    function setV(id, v) { document.getElementById(id).value = (v == null ? "" : v); }
+    function getV(id) { return document.getElementById(id).value; }
+
+    window.abrirForm = function () {
+      document.getElementById("modal-titulo").textContent = "Nuevo pedido";
+      setV("f-id", ""); setV("f-cliente", ""); setV("f-telefono", "");
+      setV("f-descripcion", ""); setV("f-fecha", ""); setV("f-total", ""); setV("f-sena", "");
+      setV("f-estado-pago", "pendiente"); setV("f-estado-entrega", "pendiente"); setV("f-notas", "");
+      overlay.classList.add("open");
+    };
+    window.editar = function (id) {
+      var p = pedidos.find(function (x) { return x.id === id; });
+      if (!p) return;
+      document.getElementById("modal-titulo").textContent = "Editar pedido";
+      setV("f-id", p.id); setV("f-cliente", p.cliente); setV("f-telefono", p.telefono);
+      setV("f-descripcion", p.descripcion); setV("f-fecha", p.fecha_entrega);
+      setV("f-total", p.total); setV("f-sena", p.sena);
+      setV("f-estado-pago", p.estado_pago); setV("f-estado-entrega", p.estado_entrega);
+      setV("f-notas", p.notas);
+      overlay.classList.add("open");
+    };
+    window.cerrarForm = function () { overlay.classList.remove("open"); };
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) window.cerrarForm(); });
+
+    window.guardar = function () {
+      var cliente = getV("f-cliente").trim();
+      if (!cliente) { alert("Poné el nombre de la clienta."); return; }
+      var reg = {
+        cliente: cliente,
+        telefono: getV("f-telefono").trim() || null,
+        descripcion: getV("f-descripcion").trim() || null,
+        fecha_entrega: getV("f-fecha") || null,
+        total: parseFloat(getV("f-total")) || 0,
+        sena: parseFloat(getV("f-sena")) || 0,
+        estado_pago: getV("f-estado-pago"),
+        estado_entrega: getV("f-estado-entrega"),
+        notas: getV("f-notas").trim() || null
+      };
+      var id = getV("f-id");
+      var btn = document.getElementById("btn-guardar");
+      btn.disabled = true; btn.textContent = "Guardando…";
+      var q = id
+        ? db.from("pedidos").update(reg).eq("id", Number(id))
+        : db.from("pedidos").insert(reg);
+      q.then(function (res) {
+        btn.disabled = false; btn.textContent = "Guardar";
+        if (res.error) { alert("No se pudo guardar: " + res.error.message); return; }
+        window.cerrarForm(); cargar();
+      });
+    };
+
+    window.borrar = function (id) {
+      var p = pedidos.find(function (x) { return x.id === id; });
+      if (!p) return;
+      if (!confirm("¿Eliminar el pedido de " + p.cliente + "? Esta acción no se puede deshacer.")) return;
+      db.from("pedidos").delete().eq("id", id).then(function (res) {
+        if (res.error) { alert("No se pudo eliminar: " + res.error.message); return; }
+        cargar();
+      });
+    };
+
+    // ---- Filtros ----
+    document.getElementById("filtros").addEventListener("click", function (e) {
+      var chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll("#filtros .chip").forEach(function (c) { c.classList.remove("active"); });
+      chip.classList.add("active");
+      filtro = chip.getAttribute("data-f");
+      render();
+    });
+
+    cargar();
+  })();
+  </script>
+</body>
+</html>

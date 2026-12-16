@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d5832c" />
+  <title>Vitrina — Claudia Celaibe</title>
+  <link rel="icon" href="claudiaSticker.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Claudia Celaibe" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+  <style>
+    main { max-width: 680px; }
+    .page-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .page-head h1 { font-size:24px; color:var(--cocoa-dark); }
+
+    .publica { display:flex; align-items:center; justify-content:space-between; gap:12px;
+      background:#fff6e9; border:1.5px solid #f0d9b4; border-radius:14px; padding:12px 15px; margin-bottom:16px; }
+    .publica .t { font-size:13px; color:var(--cocoa); }
+    .publica .t b { color:var(--caramel-dark); }
+    .publica a { white-space:nowrap; font-size:13px; }
+
+    .notice { background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius);
+      padding:24px; text-align:center; color:var(--ink-soft); box-shadow:var(--shadow); }
+    .notice.error { border-color:#e6b9a3; background:#fbeee6; color:#9a4a22; }
+
+    .torta { background:var(--card); border:1.5px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+      padding:11px 13px; margin-bottom:10px; display:flex; align-items:center; gap:12px; }
+    .torta .thumb { width:60px; height:60px; border-radius:11px; flex-shrink:0; background:var(--cream-dark) center/cover no-repeat;
+      display:flex; align-items:center; justify-content:center; font-size:26px; color:var(--caramel-light); }
+    .torta .mid { flex:1; min-width:0; }
+    .torta .nom { font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .torta .nom .star { color:var(--caramel); margin-left:4px; }
+    .torta .sub { font-size:12.5px; color:var(--ink-soft); }
+    .torta .precio { color:var(--caramel-dark); font-weight:700; }
+    .torta .vis { cursor:pointer; border:1.5px solid var(--line); background:#fff; border-radius:999px;
+      font-size:11px; font-weight:800; padding:4px 10px; white-space:nowrap; font-family:"Nunito",sans-serif; }
+    .torta .vis.on { background:#e9f0dc; color:var(--green-dark); border-color:#cdddb0; }
+    .torta .vis.off { background:#f1efe9; color:var(--ink-soft); }
+    .torta .edit { cursor:pointer; border:none; background:none; font-size:16px; color:var(--ink-soft); padding:4px; }
+
+    .fab { position:fixed; right:20px; bottom:20px; z-index:20; width:58px; height:58px; border-radius:50%;
+      border:none; cursor:pointer; background:var(--caramel); color:#fff; font-size:30px; box-shadow:0 6px 16px rgba(166,99,28,.4); }
+    .fab:hover { background:var(--caramel-dark); }
+
+    .overlay { position:fixed; inset:0; background:rgba(68,62,55,.5); z-index:30; display:none;
+      align-items:flex-start; justify-content:center; padding:18px; overflow-y:auto; }
+    .overlay.open { display:flex; }
+    .modal { background:var(--cream); border-radius:var(--radius); width:100%; max-width:480px;
+      box-shadow:0 10px 40px rgba(0,0,0,.25); margin:auto; }
+    .modal header { display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:2px solid var(--caramel); }
+    .modal header h2 { font-size:20px; color:var(--cocoa-dark); }
+    .modal header .x { cursor:pointer; font-size:26px; color:var(--ink-soft); border:none; background:none; }
+    .modal .body { padding:16px 20px; }
+    .field { margin-bottom:12px; }
+    .field label { display:block; font-size:12px; font-weight:800; color:var(--ink-soft); margin-bottom:4px; text-transform:uppercase; letter-spacing:.05em; }
+    .field input[type=text], .field input[type=number], .field textarea {
+      width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px;
+      font-family:"Nunito",sans-serif; font-size:15px; background:#fff; color:var(--ink); }
+    .field textarea { min-height:52px; resize:vertical; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .checks { display:flex; gap:18px; margin:4px 0 2px; }
+    .checks label { display:flex; align-items:center; gap:7px; font-size:14px; font-weight:700; color:var(--ink); text-transform:none; letter-spacing:0; }
+    .checks input { width:18px; height:18px; accent-color:var(--caramel); }
+
+    .foto-up { display:flex; align-items:center; gap:14px; }
+    .foto-prev { width:84px; height:84px; border-radius:12px; flex-shrink:0; background:var(--cream-dark) center/cover no-repeat;
+      display:flex; align-items:center; justify-content:center; font-size:32px; color:var(--caramel-light); border:1.5px solid var(--line); }
+    .foto-up .pick { cursor:pointer; display:inline-block; background:#fff; border:1.5px solid var(--line); border-radius:10px;
+      padding:9px 14px; font-weight:700; font-size:13.5px; color:var(--cocoa); }
+    .foto-up .pick:hover { border-color:var(--caramel); }
+    .foto-up input[type=file] { display:none; }
+    #up-estado { font-size:12.5px; color:var(--ink-soft); margin-top:4px; }
+
+    .modal footer { display:flex; gap:10px; padding:4px 20px 20px; }
+    .modal footer .btn { flex:1; justify-content:center; }
+    .req { color:var(--caramel); }
+    .del-link { text-align:center; margin-top:6px; }
+    .del-link button { background:none; border:none; color:#c0472b; cursor:pointer; font-size:13px; font-family:"Nunito",sans-serif; text-decoration:underline; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar"><a href="index.html" class="back">‹ Volver al inicio</a></div>
+
+  <main>
+    <div class="page-head">
+      <h1>🎂 Vitrina</h1>
+      <button class="btn" onclick="nuevo()">+ Torta</button>
+    </div>
+
+    <div class="publica">
+      <div class="t">Tu vitrina pública: lo que marques <b>visible</b> aparece ahí.</div>
+      <a class="btn ghost" href="landing.html" target="_blank" rel="noopener">Ver / compartir ↗</a>
+    </div>
+
+    <div id="lista"></div>
+  </main>
+
+  <button class="fab" onclick="nuevo()" title="Nueva torta">+</button>
+
+  <div class="overlay" id="ov">
+    <div class="modal">
+      <header><h2 id="ti">Nueva torta</h2><button class="x" onclick="cerrar()">×</button></header>
+      <div class="body">
+        <input type="hidden" id="t-id" />
+        <input type="hidden" id="t-img-url" />
+        <input type="hidden" id="t-img-path" />
+        <div class="field">
+          <label>Foto</label>
+          <div class="foto-up">
+            <div class="foto-prev" id="foto-prev">🎂</div>
+            <div>
+              <label class="pick">📷 Elegir foto<input type="file" id="t-file" accept="image/*" onchange="previewFoto()" /></label>
+              <div id="up-estado"></div>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Nombre <span class="req">*</span></label>
+          <input id="t-nombre" type="text" placeholder="Torta de chocolate y frutos rojos" />
+        </div>
+        <div class="field">
+          <label>Descripción</label>
+          <textarea id="t-desc" placeholder="Bizcochuelo de chocolate, relleno de..."></textarea>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Precio $ (opcional)</label>
+            <input id="t-precio" type="number" min="0" step="any" placeholder="desde..." />
+          </div>
+          <div class="field">
+            <label>Orden</label>
+            <input id="t-orden" type="number" step="1" value="0" />
+          </div>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="t-visible" checked /> Visible</label>
+          <label><input type="checkbox" id="t-destacada" /> Destacada ★</label>
+        </div>
+        <div class="del-link" id="del-wrap" style="display:none;">
+          <button onclick="borrar()">Eliminar torta</button>
+        </div>
+      </div>
+      <footer>
+        <button class="btn ghost" onclick="cerrar()">Cancelar</button>
+        <button class="btn" id="btn-save" onclick="guardar()">Guardar</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (function () {
+    "use strict";
+    var lista = document.getElementById("lista");
+    var cfg = window.TC_CONFIG || {};
+    var db = null, items = [], nuevaFoto = null;
+    var BUCKET = "vitrina";
+
+    if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
+      lista.innerHTML = '<div class="notice error">Falta configurar Supabase en <b>assets/js/config.js</b>.</div>'; return;
+    }
+    try { db = supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY); }
+    catch (e) { lista.innerHTML = '<div class="notice error">No se pudo iniciar Supabase: ' + e.message + '</div>'; return; }
+
+    var money = new Intl.NumberFormat("es-AR", { style:"currency", currency:"ARS", maximumFractionDigits:0 });
+    function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function V(id){ return document.getElementById(id).value; }
+    function setV(id,v){ document.getElementById(id).value = (v==null?"":v); }
+    function chk(id){ return document.getElementById(id).checked; }
+    function setChk(id,v){ document.getElementById(id).checked = !!v; }
+
+    function cargar(){
+      lista.innerHTML = '<div class="notice">Cargando…</div>';
+      db.from("vitrina").select("*")
+        .order("destacada",{ascending:false}).order("orden",{ascending:true}).order("created_at",{ascending:false})
+        .then(function(res){
+          if (res.error) throw res.error;
+          items = res.data||[]; render();
+        }).catch(function(err){
+          lista.innerHTML = '<div class="notice error"><b>No se pudo cargar.</b><br>'+esc(err.message||err)+
+            '<br><br>¿Corriste el SQL de <b>vitrina</b> en Supabase?</div>';
+        });
+    }
+
+    function render(){
+      if (!items.length){ lista.innerHTML = '<div class="notice">Todavía no hay tortas.<br>Tocá <b>+ Torta</b> para subir tu primera creación con foto. 🎂</div>'; return; }
+      lista.innerHTML = items.map(function(t){
+        var thumb = t.imagen_url
+          ? '<div class="thumb" style="background-image:url('+esc(t.imagen_url)+')"></div>'
+          : '<div class="thumb">🎂</div>';
+        return '<div class="torta">'+thumb+
+          '<div class="mid"><div class="nom">'+esc(t.nombre)+(t.destacada?' <span class="star">★</span>':'')+'</div>'+
+            '<div class="sub">'+(t.precio?'<span class="precio">'+money.format(Number(t.precio))+'</span> · ':'')+
+              (t.descripcion?esc(t.descripcion.slice(0,40))+(t.descripcion.length>40?'…':''):'sin descripción')+'</div></div>'+
+          '<button class="vis '+(t.visible?'on':'off')+'" onclick="toggleVis('+t.id+')">'+(t.visible?'Visible':'Oculta')+'</button>'+
+          '<button class="edit" onclick="editar('+t.id+')" title="Editar">✏️</button>'+
+        '</div>';
+      }).join("");
+    }
+
+    window.toggleVis = function(id){
+      var t = items.find(function(x){return x.id===id;}); if(!t) return;
+      db.from("vitrina").update({ visible: !t.visible }).eq("id", id).then(function(res){
+        if(res.error){ alert("No se pudo actualizar: "+res.error.message); return; } cargar();
+      });
+    };
+
+    window.cerrar = function(){ document.getElementById("ov").classList.remove("open"); };
+    window.previewFoto = function(){
+      var f = document.getElementById("t-file").files[0];
+      if(!f) return;
+      nuevaFoto = f;
+      var url = URL.createObjectURL(f);
+      var p = document.getElementById("foto-prev");
+      p.style.backgroundImage = "url("+url+")"; p.textContent = "";
+      document.getElementById("up-estado").textContent = f.name;
+    };
+
+    function resetFoto(){
+      nuevaFoto = null;
+      document.getElementById("t-file").value = "";
+      var p = document.getElementById("foto-prev"); p.style.backgroundImage = ""; p.textContent = "🎂";
+      document.getElementById("up-estado").textContent = "";
+    }
+
+    window.nuevo = function(){
+      setV("t-id",""); setV("t-img-url",""); setV("t-img-path","");
+      setV("t-nombre",""); setV("t-desc",""); setV("t-precio",""); setV("t-orden","0");
+      setChk("t-visible", true); setChk("t-destacada", false);
+      resetFoto();
+      document.getElementById("ti").textContent="Nueva torta";
+      document.getElementById("del-wrap").style.display="none";
+      document.getElementById("ov").classList.add("open");
+    };
+    window.editar = function(id){
+      var t = items.find(function(x){return x.id===id;}); if(!t) return;
+      setV("t-id",t.id); setV("t-img-url",t.imagen_url||""); setV("t-img-path",t.imagen_path||"");
+      setV("t-nombre",t.nombre); setV("t-desc",t.descripcion); setV("t-precio",t.precio); setV("t-orden",t.orden!=null?t.orden:0);
+      setChk("t-visible", t.visible); setChk("t-destacada", t.destacada);
+      resetFoto();
+      var p = document.getElementById("foto-prev");
+      if (t.imagen_url){ p.style.backgroundImage = "url("+t.imagen_url+")"; p.textContent=""; }
+      document.getElementById("ti").textContent="Editar torta";
+      document.getElementById("del-wrap").style.display="block";
+      document.getElementById("ov").classList.add("open");
+    };
+
+    window.guardar = function(){
+      var nombre = V("t-nombre").trim(); if(!nombre){ alert("Poné un nombre."); return; }
+      var b = document.getElementById("btn-save"); b.disabled=true;
+      var est = document.getElementById("up-estado");
+
+      function guardarReg(imgUrl, imgPath){
+        var reg = {
+          nombre: nombre,
+          descripcion: V("t-desc").trim()||null,
+          precio: V("t-precio")!=="" ? parseFloat(V("t-precio")) : null,
+          orden: parseInt(V("t-orden"))||0,
+          visible: chk("t-visible"),
+          destacada: chk("t-destacada"),
+          imagen_url: imgUrl, imagen_path: imgPath
+        };
+        var id = V("t-id");
+        var q = id ? db.from("vitrina").update(reg).eq("id",Number(id)) : db.from("vitrina").insert(reg);
+        q.then(function(res){
+          b.disabled=false; b.textContent="Guardar"; est.textContent="";
+          if(res.error){ alert("No se pudo guardar: "+res.error.message); return; }
+          cerrar(); cargar();
+        });
+      }
+
+      if (nuevaFoto){
+        b.textContent="Subiendo…"; est.textContent="Subiendo foto…";
+        var ext = (nuevaFoto.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+        var path = "tortas/" + Date.now() + "-" + Math.random().toString(36).slice(2,7) + "." + (ext||"jpg");
+        db.storage.from(BUCKET).upload(path, nuevaFoto, { cacheControl:"3600", upsert:true }).then(function(up){
+          if (up.error){ b.disabled=false; b.textContent="Guardar"; est.textContent=""; alert("No se pudo subir la foto: "+up.error.message); return; }
+          var pub = db.storage.from(BUCKET).getPublicUrl(path);
+          guardarReg(pub.data.publicUrl, path);
+        });
+      } else {
+        b.textContent="Guardar";
+        guardarReg(V("t-img-url")||null, V("t-img-path")||null);
+      }
+    };
+
+    window.borrar = function(){
+      var id = V("t-id"); if(!id) return;
+      var t = items.find(function(x){return x.id===Number(id);});
+      if(!confirm("¿Eliminar "+(t?t.nombre:"esta torta")+"?")) return;
+      function borrarRow(){
+        db.from("vitrina").delete().eq("id",Number(id)).then(function(res){
+          if(res.error){ alert("No se pudo eliminar: "+res.error.message); return; }
+          cerrar(); cargar();
+        });
+      }
+      if (t && t.imagen_path){ db.storage.from(BUCKET).remove([t.imagen_path]).then(borrarRow); }
+      else borrarRow();
+    };
+
+    document.getElementById("ov").addEventListener("click", function(e){ if(e.target===this) cerrar(); });
+
+    cargar();
+  })();
+  </script>
+</body>
+</html>

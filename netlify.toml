@@ -1,0 +1,8 @@
+# ============================================================
+# Claudia Celaibe — Configuración de Netlify
+# Sitio estático (sin build). Deploy automático al conectar el repo.
+# El keep-alive de Supabase corre por GitHub Actions, no acá.
+# ============================================================
+
+[build]
+  publish = "."

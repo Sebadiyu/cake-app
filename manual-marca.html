@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#d5832c" />
+  <title>Manual de Marca — Claudia Celaibe</title>
+  <link rel="icon" href="claudiaSticker.png" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .doc { max-width: 860px; margin: 0 auto; padding: 0 20px 60px; }
+
+    /* Portada */
+    .cover {
+      text-align: center;
+      padding: 48px 20px 40px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(213,131,44,0.10), transparent 60%);
+    }
+    .cover img.logo { width: 150px; height: 150px; border-radius: 50%; margin: 0 auto 16px; }
+    .cover .kicker {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.32em;
+      text-transform: uppercase; color: var(--caramel-dark);
+    }
+    .cover h1 {
+      font-family: "Pacifico", cursive; font-weight: 400;
+      font-size: 46px; color: var(--ink); margin: 6px 0 4px;
+    }
+    .cover .sub { color: var(--ink-soft); font-weight: 700; letter-spacing: 0.1em; }
+
+    /* Secciones */
+    section.block {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 24px;
+      margin-bottom: 20px;
+    }
+    .block > h2 {
+      font-size: 24px; color: var(--caramel-dark);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 4px;
+    }
+    .block > .lead { color: var(--ink-soft); margin: 0 0 18px; }
+    h3.mini {
+      font-family: "Nunito", sans-serif; font-weight: 800; font-size: 13px;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft);
+      margin: 18px 0 8px;
+    }
+
+    /* Paleta */
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap: 12px; }
+    .swatch { border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background:#fff; }
+    .swatch .chip { height: 78px; }
+    .swatch .meta { padding: 9px 11px; }
+    .swatch .name { font-weight: 800; font-size: 13.5px; color: var(--ink); }
+    .swatch .hex { font-size: 12px; color: var(--ink-soft); font-family: ui-monospace, monospace; letter-spacing: 0.04em; }
+    .swatch .role { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+
+    /* Tipografía muestra */
+    .type-row { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+    .type-row:last-child { border-bottom: none; }
+    .type-label { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+    .samp-pacifico { font-family: "Pacifico", cursive; font-size: 34px; color: var(--ink); line-height: 1.2; }
+    .samp-playfair { font-family: "Playfair Display", serif; font-weight: 700; font-size: 26px; color: var(--ink); }
+    .samp-nunito { font-family: "Nunito", sans-serif; font-size: 16px; color: var(--ink); }
+
+    /* Do / Don't */
+    .cols { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px){ .cols { grid-template-columns: 1fr 1fr; } }
+    .panel { border-radius: var(--radius-sm); padding: 16px 18px; border: 1.5px solid var(--line); }
+    .panel.ok { background: #f3f6ea; border-color: #cdd9b4; }
+    .panel.no { background: #fbeee6; border-color: #eccdb6; }
+    .panel h4 { font-family: "Nunito", sans-serif; margin: 0 0 8px; font-size: 15px; }
+    .panel.ok h4 { color: var(--green-dark); }
+    .panel.no h4 { color: var(--caramel-dark); }
+    .panel ul { margin: 0; padding-left: 18px; }
+    .panel li { margin-bottom: 5px; font-size: 14px; }
+
+    /* Logo display */
+    .logo-show { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px){ .logo-show { grid-template-columns: 170px 1fr; align-items: center; } }
+    .logo-show .round { width: 150px; height: 150px; border-radius: 50%; margin: 0 auto; }
+    .logo-show .card-img { width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+
+    .pill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-block; background: var(--cream-dark); color: var(--cocoa);
+      font-weight: 700; font-size: 13px; padding: 6px 13px; border-radius: 999px;
+    }
+    .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .ig-cell {
+      aspect-ratio: 1/1; border-radius: 10px; display: grid; place-items: center;
+      text-align: center; font-weight: 800; font-size: 12px; color: #fff; padding: 8px;
+    }
+    code.inline { background: var(--cream-dark); padding: 1px 7px; border-radius: 6px; font-size: 13px; }
+    .contact-line { font-weight: 700; color: var(--cocoa); }
+    @media print {
+      body { background: #fff; }
+      .topbar { display: none; }
+      section.block { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="index.html" class="back">‹ Volver al inicio</a>
+  </div>
+
+  <div class="doc">
+
+    <!-- PORTADA -->
+    <div class="cover">
+      <img src="claudiaSticker.png" alt="Logo Claudia Celaibe" class="logo" />
+      <div class="kicker">Manual de Marca</div>
+      <h1>Claudia Celaibe</h1>
+      <div class="sub">TORTAS PERSONALIZADAS</div>
+    </div>
+
+    <!-- ESENCIA -->
+    <section class="block">
+      <h2>🍰 La esencia</h2>
+      <p class="lead">En una frase: <strong>pastelería artesanal y personalizada, hecha con dedicación y cariño</strong>. Cada torta es única y pensada para un momento especial.</p>
+      <h3 class="mini">Atributos de marca</h3>
+      <div class="pill-list">
+        <span class="pill">Artesanal</span>
+        <span class="pill">Cálida</span>
+        <span class="pill">Cercana</span>
+        <span class="pill">Personalizada</span>
+        <span class="pill">Casera</span>
+        <span class="pill">Confiable</span>
+      </div>
+    </section>
+
+    <!-- LOGO -->
+    <section class="block">
+      <h2>✒️ Logo</h2>
+      <p class="lead">El isotipo es una torta de dos pisos con glaseado chorreado, entre un batidor y una espátula, coronada por dos hojitas. El nombre va en letra manuscrita.</p>
+      <div class="logo-show">
+        <img src="claudiaSticker.png" alt="Logo circular" class="round" />
+        <div>
+          <h3 class="mini">Versiones</h3>
+          <ul style="margin:0;padding-left:18px;">
+            <li><strong>Sello circular</strong> (<code class="inline">claudiaSticker.png</code>): avatar de redes, sticker, favicon.</li>
+            <li><strong>Tarjeta horizontal</strong> (<code class="inline">claudiaTarjeta.png</code>): portada, banner, pie de placas.</li>
+            <li><strong>Vertical</strong> (<code class="inline">claudiahistoria.png</code>): historias de Instagram y estados.</li>
+          </ul>
+        </div>
+      </div>
+      <img src="claudiaTarjeta.png" alt="Tarjeta horizontal" class="card-img" style="margin-top:14px;" />
+
+      <h3 class="mini">Área de protección y tamaño</h3>
+      <p style="margin:0 0 10px;color:var(--ink-soft);">Dejá siempre un aire libre alrededor del logo (como mínimo el alto de las hojitas). No lo uses más chico de <strong>40&nbsp;px</strong> de alto en digital: la firma deja de leerse.</p>
+
+      <div class="cols">
+        <div class="panel ok">
+          <h4>✓ Usos correctos</h4>
+          <ul>
+            <li>Sobre fondos crema, blancos o lisos.</li>
+            <li>Respetando sus colores originales.</li>
+            <li>Con buen contraste y aire alrededor.</li>
+          </ul>
+        </div>
+        <div class="panel no">
+          <h4>✕ Evitar</h4>
+          <ul>
+            <li>Deformar, rotar o estirar el logo.</li>
+            <li>Cambiarle los colores o ponerle sombras raras.</li>
+            <li>Sobre fotos recargadas sin un fondo que lo despegue.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOR -->
+    <section class="block">
+      <h2>🎨 Paleta de color</h2>
+      <p class="lead">Colores muestreados directamente del logo. El <strong>caramelo</strong> es el protagonista; el <strong>marfil</strong> es el fondo; chocolate y negro cálido para el texto.</p>
+
+      <h3 class="mini">Principales</h3>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="chip" style="background:#d5832c;"></div>
+          <div class="meta"><div class="name">Caramelo</div><div class="hex">#D5832C</div><div class="role">Color principal · botones, acentos</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#fdfcef;border-bottom:1px solid var(--line);"></div>
+          <div class="meta"><div class="name">Marfil</div><div class="hex">#FDFCEF</div><div class="role">Fondo base</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#443e37;"></div>
+          <div class="meta"><div class="name">Negro cálido</div><div class="hex">#443E37</div><div class="role">Texto principal</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#664c2f;"></div>
+          <div class="meta"><div class="name">Chocolate</div><div class="hex">#664C2F</div><div class="role">Títulos, detalles</div></div>
+        </div>
+      </div>
+
+      <h3 class="mini">Secundarios y neutros</h3>
+      <div class="swatches">
+        <div class="swatch">
+          <div class="chip" style="background:#e9a94f;"></div>
+          <div class="meta"><div class="name">Caramelo claro</div><div class="hex">#E9A94F</div><div class="role">Resaltes suaves</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#7e8b55;"></div>
+          <div class="meta"><div class="name">Verde hoja</div><div class="hex">#7E8B55</div><div class="role">Acento natural</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#c7a278;"></div>
+          <div class="meta"><div class="name">Arena</div><div class="hex">#C7A278</div><div class="role">Fondos suaves</div></div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background:#88857e;"></div>
+          <div class="meta"><div class="name">Gris topo</div><div class="hex">#88857E</div><div class="role">Texto secundario</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPOGRAFIA -->
+    <section class="block">
+      <h2>🔠 Tipografías</h2>
+      <p class="lead">Combinación de tres fuentes gratuitas (Google Fonts), fáciles de usar en Canva e Instagram.</p>
+
+      <div class="type-row">
+        <div class="type-label">Firma / nombre — Pacifico</div>
+        <div class="samp-pacifico">Claudia Celaibe</div>
+        <p style="margin:4px 0 0;color:var(--ink-soft);font-size:13px;">Solo para el nombre o frases muy cortas. Evoca la manuscrita del logo. En Canva: alternativa "Great Vibes" o "Dancing Script".</p>
+      </div>
+
+      <div class="type-row">
+        <div class="type-label">Títulos — Playfair Display</div>
+        <div class="samp-playfair">Tortas que endulzan tus momentos</div>
+        <p style="margin:4px 0 0;color:var(--ink-soft);font-size:13px;">Elegante, para encabezados de posts y placas.</p>
+      </div>
+
+      <div class="type-row">
+        <div class="type-label">Texto — Nunito</div>
+        <div class="samp-nunito">Ideal para descripciones, precios y textos largos. Clara y redondeada, acompaña el tono cercano de la marca.</div>
+      </div>
+    </section>
+
+    <!-- VOZ Y TONO -->
+    <section class="block">
+      <h2>💬 Voz y tono</h2>
+      <p class="lead">Hablamos de <strong>vos</strong>, con calidez y cercanía, como quien atiende a una amiga. Simple, dulce y sin solemnidad.</p>
+      <div class="cols">
+        <div class="panel ok">
+          <h4>✓ Sí</h4>
+          <ul>
+            <li>"¡Mirá esta torta de chocolate que preparamos para el cumple de Sofi! 🧡"</li>
+            <li>Emojis con moderación (🧡🎂🍰🌿).</li>
+            <li>Invitar a escribir por WhatsApp.</li>
+          </ul>
+        </div>
+        <div class="panel no">
+          <h4>✕ No</h4>
+          <ul>
+            <li>Tono frío o demasiado formal/corporativo.</li>
+            <li>Textos largos y cargados de datos.</li>
+            <li>Mezclar muchos emojis sin relación.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESTILO VISUAL -->
+    <section class="block">
+      <h2>📸 Estilo visual y fotografía</h2>
+      <ul style="margin:0;padding-left:18px;">
+        <li><strong>Luz natural</strong> y fondos claros (crema, madera clara, mantel liso).</li>
+        <li>La torta <strong>protagonista y centrada</strong>; sumá un detalle del chorreado o la decoración.</li>
+        <li>Paleta cálida: que predomine el caramelo y el marfil.</li>
+        <li>Placas con mucho aire: logo chico en una esquina, no tapar la torta.</li>
+      </ul>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="block">
+      <h2>📱 Guía para Instagram</h2>
+      <p class="lead">Perfil <strong>@claudiananycycelaibe</strong>. Una grilla coherente vende: mantené siempre la misma paleta y tipografías.</p>
+
+      <h3 class="mini">Ideas de contenido</h3>
+      <div class="pill-list">
+        <span class="pill">Torta terminada</span>
+        <span class="pill">Antes / después</span>
+        <span class="pill">Detrás de escena</span>
+        <span class="pill">Reseña de clienta</span>
+        <span class="pill">Sabores del mes</span>
+        <span class="pill">Tip o receta corta</span>
+        <span class="pill">Cómo encargar</span>
+      </div>
+
+      <h3 class="mini">Ejemplo de grilla (colores de marca)</h3>
+      <div class="ig-grid">
+        <div class="ig-cell" style="background:#d5832c;">Torta<br>terminada</div>
+        <div class="ig-cell" style="background:#664c2f;">Frase +<br>logo</div>
+        <div class="ig-cell" style="background:#7e8b55;">Detrás de<br>escena</div>
+        <div class="ig-cell" style="background:#664c2f;">Reseña</div>
+        <div class="ig-cell" style="background:#d5832c;">Sabores<br>del mes</div>
+        <div class="ig-cell" style="background:#c7a278;color:#443e37;">Tip</div>
+      </div>
+
+      <h3 class="mini">Llamado a la acción (CTA)</h3>
+      <p style="margin:0 0 6px;">Cerrá los posts invitando a encargar:</p>
+      <p class="contact-line">📲 Encargá la tuya por WhatsApp: 362 4 680372</p>
+
+      <h3 class="mini">Hashtags sugeridos</h3>
+      <p style="color:var(--ink-soft);font-size:13.5px;margin:0;">#TortasPersonalizadas #ClaudiaCelaibe #PasteleríaArtesanal #TortasChaco #Resistencia #TortasCaseras #CumpleañosChaco #ReposteríaArtesanal</p>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="block">
+      <h2>📇 Datos de contacto</h2>
+      <ul style="margin:0;padding-left:18px;">
+        <li>Instagram: <strong>@claudiananycycelaibe</strong></li>
+        <li>WhatsApp: <strong>362 4 680372</strong></li>
+        <li>Zona: Resistencia — Chaco, Argentina</li>
+      </ul>
+    </section>
+
+    <footer class="site-footer" style="border:none;">
+      <span class="leaf">❦</span>&nbsp; Manual de Marca · Claudia Celaibe — Tortas Personalizadas &nbsp;<span class="leaf">❦</span>
+    </footer>
+
+  </div>
+</body>
+</html>
