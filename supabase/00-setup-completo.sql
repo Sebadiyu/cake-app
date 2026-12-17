@@ -43,6 +43,7 @@ create table if not exists public.recetas (
   porciones         text default '',
   mano_obra_pct     numeric(6,2) not null default 50,
   extras            numeric(12,2) not null default 0,
+  decoracion        numeric(12,2) not null default 0,
   margen_pct        numeric(6,2) not null default 100,
   ingredientes      jsonb not null default '[]'::jsonb,
   notas             text

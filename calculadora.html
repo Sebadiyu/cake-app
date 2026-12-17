@@ -15,6 +15,9 @@
   <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
   <style>
     main { max-width: 680px; }
+    /* Fuente unificada en toda la calculadora: Baloo 2 (se varía peso/tamaño/color) */
+    body { font-family: "Baloo 2", "Nunito", sans-serif; }
+    .btn { font-family: "Baloo 2", "Nunito", sans-serif; }
     .page-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
     .page-head h1 { font-size:25px; color:var(--cocoa-dark); }
 
@@ -46,9 +49,9 @@
 
     /* Receta card */
     .receta { background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius);
-      box-shadow:var(--shadow); padding:16px; margin-bottom:12px; }
+      box-shadow:var(--shadow); padding:13px 14px; margin-bottom:10px; }
     .receta .r-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
-    .receta .r-nom { font-family:"Playfair Display",serif; font-weight:700; font-size:20px; color:var(--ink); }
+    .receta .r-nom { font-family:"Baloo 2","Nunito",sans-serif; font-weight:700; font-size:18px; color:var(--ink); }
     .receta .r-porc { font-size:12px; color:var(--ink-soft); white-space:nowrap; }
     .receta .r-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin:12px 0 10px; font-size:14px; }
     .receta .r-grid .k { color:var(--ink-soft); }
@@ -58,11 +61,11 @@
       background:#fff6e9; border:1px solid #f0d9b4; border-radius:12px; padding:10px 14px; margin-bottom:10px;
     }
     .receta .precio .lbl { font-weight:800; color:var(--caramel-dark); }
-    .receta .precio .val { font-family:"Playfair Display",serif; font-weight:800; font-size:22px; color:var(--caramel-dark); }
+    .receta .precio .val { font-family:"Baloo 2","Nunito",sans-serif; font-weight:800; font-size:21px; color:var(--caramel-dark); }
     .receta .precio .porc { font-size:12px; color:var(--ink-soft); display:block; text-align:right; }
     .receta .acciones { display:flex; gap:8px; border-top:1px solid var(--line); padding-top:10px; }
-    .receta .acciones button { flex:1; cursor:pointer; font-family:"Nunito",sans-serif; font-weight:700;
-      font-size:13px; padding:8px; border-radius:10px; border:1.5px solid var(--line); background:#fff; color:var(--ink); }
+    .receta .acciones button { flex:1; cursor:pointer; font-family:"Baloo 2","Nunito",sans-serif; font-weight:700;
+      font-size:12.5px; padding:7px 5px; border-radius:10px; border:1.5px solid var(--line); background:#fff; color:var(--ink); }
     .receta .acciones .del { color:#a6341c; border-color:#e6bdb0; }
     .receta .acciones button:hover { border-color:var(--caramel); }
 
@@ -84,7 +87,7 @@
       margin-bottom:4px; text-transform:uppercase; letter-spacing:.05em; }
     .field input, .field textarea, .field select {
       width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px;
-      font-family:"Nunito",sans-serif; font-size:15px; background:#fff; color:var(--ink); }
+      font-family:"Baloo 2","Nunito",sans-serif; font-size:15px; background:#fff; color:var(--ink); }
     .field textarea { min-height:52px; resize:vertical; }
     .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
@@ -95,11 +98,15 @@
     .req { color:var(--caramel); }
 
     /* Ingredientes dinámicos */
-    .ing-row { display:grid; grid-template-columns:1fr 84px 30px; gap:7px; align-items:center; margin-bottom:7px; }
-    .ing-row select, .ing-row input { padding:8px 9px; font-size:14px; border:1.5px solid var(--line);
-      border-radius:9px; background:#fff; width:100%; }
-    .ing-row .rm { cursor:pointer; border:none; background:none; color:#a6341c; font-size:20px; }
-    .ing-unit { font-size:11px; color:var(--ink-soft); text-align:center; }
+    .ing-row { display:grid; grid-template-columns:1fr 112px 26px; gap:8px; align-items:center; margin-bottom:8px; }
+    .ing-row select { padding:9px 10px; font-size:15px; border:1.5px solid var(--line);
+      border-radius:10px; background:#fff; width:100%; min-width:0; }
+    .ing-qty { display:flex; align-items:center; gap:6px; border:1.5px solid var(--line);
+      border-radius:10px; background:#fff; padding:0 10px 0 8px; }
+    .ing-qty input { border:none; outline:none; background:none; width:100%; min-width:0;
+      padding:9px 2px; font-size:15px; text-align:right; }
+    .ing-unit { font-size:12px; color:var(--ink-soft); white-space:nowrap; }
+    .ing-row .rm { cursor:pointer; border:none; background:none; color:#a6341c; font-size:22px; line-height:1; }
     .add-ing { cursor:pointer; background:none; border:1.5px dashed var(--line); border-radius:9px;
       width:100%; padding:8px; color:var(--caramel-dark); font-weight:700; font-size:13px; margin-top:2px; }
     .add-ing:hover { border-color:var(--caramel); }
@@ -112,7 +119,7 @@
     .resumen .precio-final { display:flex; justify-content:space-between; align-items:center;
       margin-top:8px; padding-top:8px; border-top:2px solid var(--caramel); }
     .resumen .precio-final .lbl { font-weight:800; color:var(--caramel-dark); }
-    .resumen .precio-final .val { font-family:"Playfair Display",serif; font-weight:800; font-size:21px; color:var(--caramel-dark); }
+    .resumen .precio-final .val { font-family:"Baloo 2","Nunito",sans-serif; font-weight:800; font-size:21px; color:var(--caramel-dark); }
 
     /* En pantallas grandes el modal es una tarjeta centrada */
     @media (min-width:620px){
@@ -191,7 +198,7 @@
           </div>
           <div class="field">
             <label>Tamaño o porciones</label>
-            <input id="r-porciones" type="text" inputmode="text" placeholder="10 porciones, molde 24cm…" oninput="calc()" />
+            <input id="r-porciones" type="text" inputmode="text" placeholder="10 porciones, molde 24cm…" oninput="onPorc()" />
           </div>
         </div>
       </div>
@@ -200,21 +207,26 @@
         <div id="ings"></div>
         <button class="add-ing" onclick="addIng()">+ Agregar ingrediente</button>
 
-        <div class="row3" style="margin-top:14px;">
+        <div class="field" style="margin-top:12px;">
+          <label>Decoración personalizada $</label>
+          <input id="r-decoracion" type="number" min="0" step="any" value="0" oninput="calc()" placeholder="0" />
+        </div>
+        <div class="field">
+          <label>Embalaje / transporte $</label>
+          <input id="r-extras" type="number" min="0" step="any" value="0" oninput="calc()" placeholder="0" />
+        </div>
+
+        <div class="row2" style="margin-top:6px;">
           <div class="field">
             <label>Mano obra %</label>
             <input id="r-mano" type="number" min="0" step="any" value="50" oninput="calc()" />
-          </div>
-          <div class="field">
-            <label>Extras $</label>
-            <input id="r-extras" type="number" min="0" step="any" value="0" oninput="calc()" />
           </div>
           <div class="field">
             <label>Margen %</label>
             <input id="r-margen" type="number" min="0" step="any" value="100" oninput="calc()" />
           </div>
         </div>
-        <p class="hint">Mano de obra = % sobre el costo de ingredientes. Extras = packaging/decoración. Margen = ganancia sobre el costo total.</p>
+        <p class="hint">Mano de obra = % sobre el costo de ingredientes. Decoración y embalaje se suman aparte. Margen = ganancia sobre el costo total.</p>
 
         <div class="resumen" id="resumen"></div>
 
@@ -236,7 +248,7 @@
     "use strict";
     var lista = document.getElementById("lista");
     var cfg = window.TC_CONFIG || {};
-    var db = null, insumos = [], recetas = [], tab = "recetas";
+    var db = null, insumos = [], recetas = [], tab = "recetas", copyMode = null;
 
     if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
       lista.innerHTML = '<div class="notice error">Falta configurar Supabase en <b>assets/js/config.js</b>.</div>'; return;
@@ -270,11 +282,12 @@
         if (ins) ci += costoUnit(ins) * (Number(it.cantidad)||0);
       });
       var mano = ci * (Number(r.mano_obra_pct)||0)/100;
-      var extras = Number(r.extras)||0;
-      var total = ci + mano + extras;
+      var decoracion = Number(r.decoracion)||0;
+      var embalaje = Number(r.extras)||0;            // "extras" = embalaje/transporte
+      var total = ci + mano + decoracion + embalaje;
       var precio = total * (1 + (Number(r.margen_pct)||0)/100);
       var porc = porcNum(r.porciones);
-      return { ci:ci, mano:mano, extras:extras, total:total, precio:precio,
+      return { ci:ci, mano:mano, decoracion:decoracion, embalaje:embalaje, total:total, precio:precio,
                porcion:porc>0 ? precio/porc : null, ganancia:precio-total };
     }
 
@@ -323,15 +336,10 @@
         return '<div class="receta">'+
           '<div class="r-top"><div class="r-nom">'+esc(r.nombre)+'</div>'+
             '<div class="r-porc">'+esc(r.porciones||"")+'</div></div>'+
-          '<div class="r-grid">'+
-            '<span class="k">Ingredientes</span><span class="v">'+f0(c.ci)+'</span>'+
-            '<span class="k">Mano de obra</span><span class="v">'+f0(c.mano)+'</span>'+
-            '<span class="k">Extras</span><span class="v">'+f0(c.extras)+'</span>'+
-            '<span class="k">Costo total</span><span class="v">'+f0(c.total)+'</span>'+
-          '</div>'+
-          '<div class="precio"><div><div class="lbl">Precio sugerido</div><small style="color:var(--ink-soft)">Ganancia '+f0(c.ganancia)+'</small></div>'+
+          '<div class="precio"><div><div class="lbl">Precio sugerido</div><small style="color:var(--ink-soft)">Costo '+f0(c.total)+' · ganancia '+f0(c.ganancia)+'</small></div>'+
             '<div style="text-align:right"><div class="val">'+f0(c.precio)+'</div>'+(c.porcion!=null?'<span class="porc">'+f0(c.porcion)+' / porción</span>':'')+'</div></div>'+
           '<div class="acciones">'+
+            '<button onclick="copiarReceta('+r.id+')">Copiar</button>'+
             '<button onclick="editarReceta('+r.id+')">Editar</button>'+
             '<button class="del" onclick="borrarReceta('+r.id+')">Eliminar</button>'+
           '</div></div>';
@@ -397,8 +405,8 @@
       var unidad = ins ? ins.unidad : "";
       return '<div class="ing-row">'+
         '<select onchange="onIngChange(this)">'+insumoOptions(insumo_id)+'</select>'+
-        '<div><input type="number" min="0" step="any" placeholder="cant." value="'+(cantidad!=null?cantidad:"")+'" oninput="calc()" />'+
-          '<div class="ing-unit">'+esc(unidad)+'</div></div>'+
+        '<div class="ing-qty"><input type="number" min="0" step="any" placeholder="cant." value="'+(cantidad!=null?cantidad:"")+'" oninput="calc()" />'+
+          '<span class="ing-unit">'+esc(unidad)+'</span></div>'+
         '<button class="rm" title="Quitar" onclick="this.closest(\'.ing-row\').remove(); calc();">×</button>'+
         '</div>';
     }
@@ -419,38 +427,66 @@
     }
     window.calc = function(){
       var r = { ingredientes:leerIngredientes(), mano_obra_pct:parseFloat(V("r-mano"))||0,
-        extras:parseFloat(V("r-extras"))||0, margen_pct:parseFloat(V("r-margen"))||0, porciones:V("r-porciones") };
+        decoracion:parseFloat(V("r-decoracion"))||0, extras:parseFloat(V("r-extras"))||0,
+        margen_pct:parseFloat(V("r-margen"))||0, porciones:V("r-porciones") };
       var c = calcReceta(r);
       document.getElementById("resumen").innerHTML =
         '<div class="line"><span>Ingredientes</span><span class="val">'+f0(c.ci)+'</span></div>'+
         '<div class="line"><span>Mano de obra</span><span class="val">'+f0(c.mano)+'</span></div>'+
-        '<div class="line"><span>Extras</span><span class="val">'+f0(c.extras)+'</span></div>'+
+        '<div class="line"><span>Decoración personalizada</span><span class="val">'+f0(c.decoracion)+'</span></div>'+
+        '<div class="line"><span>Embalaje / transporte</span><span class="val">'+f0(c.embalaje)+'</span></div>'+
         '<div class="line total"><span>Costo total</span><span class="val">'+f0(c.total)+'</span></div>'+
         '<div class="precio-final"><div><div class="lbl">Precio sugerido</div><small style="color:var(--ink-soft)">'+(c.porcion!=null?f0(c.porcion)+' / porción · ':'')+'ganancia '+f0(c.ganancia)+'</small></div>'+
           '<div class="val">'+f0(c.precio)+'</div></div>';
     };
     function nuevoReceta(){
+      copyMode=null;
       setV("r-id",""); setV("r-nombre",""); setV("r-porciones","10");
-      setV("r-mano","50"); setV("r-extras","0"); setV("r-margen","100"); setV("r-notas","");
+      setV("r-mano","50"); setV("r-decoracion","0"); setV("r-extras","0"); setV("r-margen","100"); setV("r-notas","");
       document.getElementById("ings").innerHTML=""; addIng();
       document.getElementById("ti-receta").textContent="Nueva receta"; calc();
       document.getElementById("ov-receta").classList.add("open");
     }
     window.editarReceta = function(id){
       var r=recetas.find(function(x){return x.id===id;}); if(!r) return;
+      copyMode=null;
       setV("r-id",r.id); setV("r-nombre",r.nombre); setV("r-porciones",r.porciones);
-      setV("r-mano",r.mano_obra_pct); setV("r-extras",r.extras); setV("r-margen",r.margen_pct); setV("r-notas",r.notas);
+      setV("r-mano",r.mano_obra_pct); setV("r-decoracion",r.decoracion||0); setV("r-extras",r.extras); setV("r-margen",r.margen_pct); setV("r-notas",r.notas);
       var cont=document.getElementById("ings"); cont.innerHTML="";
       (r.ingredientes||[]).forEach(function(it){ cont.insertAdjacentHTML("beforeend", ingRowHTML(it.insumo_id, it.cantidad)); });
       if(!(r.ingredientes||[]).length) addIng();
       document.getElementById("ti-receta").textContent="Editar receta"; calc();
       document.getElementById("ov-receta").classList.add("open");
     };
+    window.copiarReceta = function(id){
+      var r=recetas.find(function(x){return x.id===id;}); if(!r) return;
+      copyMode = { basePorc: porcNum(r.porciones) };
+      setV("r-id",""); setV("r-nombre", r.nombre+" (copia)"); setV("r-porciones", r.porciones);
+      setV("r-mano",r.mano_obra_pct); setV("r-decoracion",r.decoracion||0); setV("r-extras",r.extras); setV("r-margen",r.margen_pct); setV("r-notas",r.notas);
+      var cont=document.getElementById("ings"); cont.innerHTML="";
+      (r.ingredientes||[]).forEach(function(it){ cont.insertAdjacentHTML("beforeend", ingRowHTML(it.insumo_id, it.cantidad)); });
+      if(!(r.ingredientes||[]).length) addIng();
+      document.querySelectorAll('#ings .ing-row input').forEach(function(inp){ inp.setAttribute('data-base', inp.value); });
+      document.getElementById("ti-receta").textContent="Copiar receta"; calc();
+      document.getElementById("ov-receta").classList.add("open");
+    };
+    function fmtQty(n){ return String(Math.round((Number(n)||0)*100)/100); }
+    window.onPorc = function(){
+      if (copyMode && copyMode.basePorc>0){
+        var f = porcNum(V("r-porciones"))/copyMode.basePorc;
+        if (f>0) document.querySelectorAll('#ings .ing-row input').forEach(function(inp){
+          var b=inp.getAttribute('data-base');
+          if (b!==null && b!=='') inp.value = fmtQty(parseFloat(b)*f);
+        });
+      }
+      calc();
+    };
     window.guardarReceta = function(){
       var nombre=V("r-nombre").trim(); if(!nombre){ alert("Poné un nombre."); return; }
       var reg={ nombre:nombre, porciones:V("r-porciones").trim(),
-        mano_obra_pct:parseFloat(V("r-mano"))||0, extras:parseFloat(V("r-extras"))||0,
-        margen_pct:parseFloat(V("r-margen"))||0, ingredientes:leerIngredientes(), notas:V("r-notas").trim()||null };
+        mano_obra_pct:parseFloat(V("r-mano"))||0, decoracion:parseFloat(V("r-decoracion"))||0,
+        extras:parseFloat(V("r-extras"))||0, margen_pct:parseFloat(V("r-margen"))||0,
+        ingredientes:leerIngredientes(), notas:V("r-notas").trim()||null };
       var id=V("r-id"); var b=document.getElementById("btn-save-receta"); b.disabled=true; b.textContent="Guardando…";
       var q=id ? db.from("recetas").update(reg).eq("id",Number(id)) : db.from("recetas").insert(reg);
       q.then(function(res){ b.disabled=false; b.textContent="Guardar";
