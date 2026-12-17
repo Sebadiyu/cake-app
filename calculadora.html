@@ -50,9 +50,10 @@
     /* Receta card */
     .receta { background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius);
       box-shadow:var(--shadow); padding:13px 14px; margin-bottom:10px; }
-    .receta .r-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+    .receta .r-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
     .receta .r-nom { font-family:"Baloo 2","Nunito",sans-serif; font-weight:700; font-size:18px; color:var(--ink); }
-    .receta .r-porc { font-size:12px; color:var(--ink-soft); white-space:nowrap; }
+    .receta .r-porc { font-size:14px; font-weight:800; color:var(--caramel-dark); white-space:nowrap;
+      background:#fff6e9; border:1px solid #f0d9b4; border-radius:999px; padding:4px 12px; }
     .receta .r-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin:12px 0 10px; font-size:14px; }
     .receta .r-grid .k { color:var(--ink-soft); }
     .receta .r-grid .v { font-weight:700; color:var(--ink); text-align:right; }
@@ -267,6 +268,16 @@
       var m=s.match(/^(\d+(?:\.\d+)?)\s*(porc\w*|pax|personas?)?$/);
       return m?parseFloat(m[1]):0;
     }
+    // Etiqueta para la tarjeta: a un número puro le agrega "porciones"; texto libre queda igual
+    function porcLabel(v){
+      var s=String(v==null?"":v).trim();
+      if(!s) return "";
+      if(/^\d+(?:[.,]\d+)?$/.test(s)){
+        var n=parseFloat(s.replace(",","."));
+        return s+(n===1?" porción":" porciones");
+      }
+      return s;
+    }
 
     function costoUnit(ins){
       var c = Number(ins.cantidad_paquete)||0;
@@ -335,7 +346,7 @@
         var c = calcReceta(r);
         return '<div class="receta">'+
           '<div class="r-top"><div class="r-nom">'+esc(r.nombre)+'</div>'+
-            '<div class="r-porc">'+esc(r.porciones||"")+'</div></div>'+
+            '<div class="r-porc">'+esc(porcLabel(r.porciones))+'</div></div>'+
           '<div class="precio"><div><div class="lbl">Precio sugerido</div><small style="color:var(--ink-soft)">Costo '+f0(c.total)+' · ganancia '+f0(c.ganancia)+'</small></div>'+
             '<div style="text-align:right"><div class="val">'+f0(c.precio)+'</div>'+(c.porcion!=null?'<span class="porc">'+f0(c.porcion)+' / porción</span>':'')+'</div></div>'+
           '<div class="acciones">'+
