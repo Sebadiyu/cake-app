@@ -22,7 +22,7 @@ create table if not exists public.recetas (
   id                bigint generated always as identity primary key,
   created_at        timestamptz not null default now(),
   nombre            text not null,
-  porciones         integer not null default 1,
+  porciones         text default '',
   mano_obra_pct     numeric(6,2) not null default 50,
   extras            numeric(12,2) not null default 0,
   margen_pct        numeric(6,2) not null default 100,
