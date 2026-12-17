@@ -41,8 +41,16 @@
     }
     .insumo .nom { font-weight:700; color:var(--ink); }
     .insumo .sub { font-size:12.5px; color:var(--ink-soft); }
-    .insumo .cu { font-weight:800; color:var(--caramel-dark); white-space:nowrap; font-size:14px; }
-    .insumo .acc { display:flex; gap:6px; }
+    .insumo .info { flex:1; min-width:0; }
+    .insumo .cu { font-weight:800; color:var(--caramel-dark); white-space:nowrap; font-size:14px;
+      text-align:right; min-width:86px; }
+    .insumo .cat-chip { display:inline-block; margin-top:5px; font-size:11px; font-weight:700;
+      color:var(--caramel-dark); background:#fff6e9; border:1px solid #f0d9b4; border-radius:999px; padding:2px 9px; }
+    .insumo .acc { display:flex; flex-direction:column; gap:6px; }
+    .filtros { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px; }
+    .filtros .chip { cursor:pointer; border:1.5px solid var(--line); background:#fff; color:var(--ink-soft);
+      border-radius:999px; padding:6px 13px; font-family:"Baloo 2","Nunito",sans-serif; font-weight:700; font-size:13px; }
+    .filtros .chip.on { background:var(--caramel); border-color:var(--caramel); color:#fff; }
     .iconbtn { cursor:pointer; border:1.5px solid var(--line); background:#fff; border-radius:9px;
       width:34px; height:34px; font-size:15px; }
     .iconbtn:hover { border-color:var(--caramel); }
@@ -157,6 +165,15 @@
           <label>Nombre <span class="req">*</span></label>
           <input id="i-nombre" type="text" placeholder="Harina, azúcar, huevos..." />
         </div>
+        <div class="field">
+          <label>Categoría</label>
+          <select id="i-categoria">
+            <option value="">Sin categoría</option>
+            <option>Masas</option>
+            <option>Rellenos</option>
+            <option>Cobertura/Decoración</option>
+          </select>
+        </div>
         <div class="row3">
           <div class="field">
             <label>Precio $ <span class="req">*</span></label>
@@ -249,7 +266,7 @@
     "use strict";
     var lista = document.getElementById("lista");
     var cfg = window.TC_CONFIG || {};
-    var db = null, insumos = [], recetas = [], tab = "recetas", copyMode = null;
+    var db = null, insumos = [], recetas = [], tab = "recetas", copyMode = null, insumoFiltro = "";
 
     if (!cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) {
       lista.innerHTML = '<div class="notice error">Falta configurar Supabase en <b>assets/js/config.js</b>.</div>'; return;
@@ -327,16 +344,23 @@
 
     function renderInsumos(){
       if (!insumos.length) return '<div class="notice">Todavía no hay insumos.<br>Tocá <b>+ Insumo</b> para cargar harina, azúcar, huevos... 🧁</div>';
-      return insumos.map(function(ins){
+      var chipData = [{i:-1,label:"Todos",cat:""}].concat(CATS.map(function(c,idx){ return {i:idx,label:c,cat:c}; }));
+      var chips = '<div class="filtros">'+chipData.map(function(d){
+        return '<button class="chip'+(insumoFiltro===d.cat?" on":"")+'" onclick="filtrarInsumos('+d.i+')">'+esc(d.label)+'</button>';
+      }).join("")+'</div>';
+      var items = insumos.filter(function(ins){ return !insumoFiltro || (ins.categoria||"")===insumoFiltro; });
+      var rows = items.length ? items.map(function(ins){
         return '<div class="insumo">'+
-          '<div><div class="nom">'+esc(ins.nombre)+'</div>'+
-            '<div class="sub">'+f0(ins.precio_paquete)+' / '+(Number(ins.cantidad_paquete)||0)+' '+esc(ins.unidad)+'</div></div>'+
+          '<div class="info"><div class="nom">'+esc(ins.nombre)+'</div>'+
+            '<div class="sub">'+f0(ins.precio_paquete)+' / '+(Number(ins.cantidad_paquete)||0)+' '+esc(ins.unidad)+'</div>'+
+            (ins.categoria?'<div class="cat-chip">'+esc(ins.categoria)+'</div>':'')+'</div>'+
           '<div class="cu">'+f2(costoUnit(ins))+'<span style="font-weight:600;color:var(--ink-soft)">/'+esc(ins.unidad)+'</span></div>'+
           '<div class="acc">'+
             '<button class="iconbtn" title="Editar" onclick="editarInsumo('+ins.id+')">✏️</button>'+
             '<button class="iconbtn" title="Eliminar" onclick="borrarInsumo('+ins.id+')">🗑️</button>'+
           '</div></div>';
-      }).join("");
+      }).join("") : '<div class="notice">No hay insumos en <b>'+esc(insumoFiltro)+'</b>.</div>';
+      return chips + rows;
     }
 
     function renderRecetas(){
@@ -366,26 +390,28 @@
     window.cerrar = function(id){ document.getElementById(id).classList.remove("open"); };
 
     // ---- INSUMOS ----
+    var CATS = ["Masas","Rellenos","Cobertura/Decoración"];
+    window.filtrarInsumos = function(i){ insumoFiltro = (i<0 ? "" : CATS[i]); render(); };
     window.previewCU = function(){
       var p=parseFloat(V("i-precio"))||0, c=parseFloat(V("i-cantidad"))||0, u=V("i-unidad");
       document.getElementById("cu-preview").textContent = c>0 ? ("Costo: "+f2(p/c)+" / "+u) : "";
     };
     function nuevoInsumo(){
-      setV("i-id",""); setV("i-nombre",""); setV("i-precio",""); setV("i-cantidad",""); setV("i-unidad","g");
+      setV("i-id",""); setV("i-nombre",""); setV("i-categoria",""); setV("i-precio",""); setV("i-cantidad",""); setV("i-unidad","g");
       document.getElementById("ti-insumo").textContent="Nuevo insumo";
       document.getElementById("cu-preview").textContent="";
       document.getElementById("ov-insumo").classList.add("open");
     }
     window.editarInsumo = function(id){
       var ins=insumoById(id); if(!ins) return;
-      setV("i-id",ins.id); setV("i-nombre",ins.nombre); setV("i-precio",ins.precio_paquete);
+      setV("i-id",ins.id); setV("i-nombre",ins.nombre); setV("i-categoria",ins.categoria||""); setV("i-precio",ins.precio_paquete);
       setV("i-cantidad",ins.cantidad_paquete); setV("i-unidad",ins.unidad);
       document.getElementById("ti-insumo").textContent="Editar insumo"; previewCU();
       document.getElementById("ov-insumo").classList.add("open");
     };
     window.guardarInsumo = function(){
       var nombre=V("i-nombre").trim(); if(!nombre){ alert("Poné un nombre."); return; }
-      var reg={ nombre:nombre, unidad:V("i-unidad"),
+      var reg={ nombre:nombre, unidad:V("i-unidad"), categoria:V("i-categoria")||null,
         precio_paquete:parseFloat(V("i-precio"))||0, cantidad_paquete:parseFloat(V("i-cantidad"))||0 };
       var id=V("i-id"); var b=document.getElementById("btn-save-insumo"); b.disabled=true; b.textContent="Guardando…";
       var q=id ? db.from("insumos").update(reg).eq("id",Number(id)) : db.from("insumos").insert(reg);

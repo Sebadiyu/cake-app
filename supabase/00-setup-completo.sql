@@ -29,7 +29,8 @@ create table if not exists public.insumos (
   nombre            text not null,
   unidad            text not null default 'g',
   precio_paquete    numeric(12,2) not null default 0,
-  cantidad_paquete  numeric(12,3) not null default 1
+  cantidad_paquete  numeric(12,3) not null default 1,
+  categoria         text
 );
 alter table public.insumos enable row level security;
 drop policy if exists "acceso_app_insumos" on public.insumos;
