@@ -1,11 +1,12 @@
 /* ============================================================
    Claudia Celaibe — Service Worker
-   HTML: network-first (siempre trae la última versión; cae al
-   cache solo si no hay red). Estáticos: cache-first con refresco.
+   TODO lo propio (HTML, CSS, JS, imágenes): network-first — siempre
+   trae la última versión publicada; cae al cache solo si no hay red.
+   Así los cambios de diseño se ven al instante al recargar.
    Supabase y CDNs externas NUNCA se cachean: van siempre a la red.
    ============================================================ */
 
-const CACHE = "cc-shell-v2";
+const CACHE = "cc-shell-v3";
 const SHELL = [
   "index.html",
   "pedidos.html",
@@ -16,6 +17,7 @@ const SHELL = [
   "assets/css/styles.css",
   "assets/js/config.js",
   "manifest.json",
+  "claudiaLogo.png",
   "claudiaSticker.png",
   "assets/icons/icon-192.png",
   "assets/icons/icon-512.png"
@@ -46,31 +48,19 @@ self.addEventListener("fetch", (e) => {
     req.mode === "navigate" ||
     (req.headers.get("accept") || "").includes("text/html");
 
-  if (isHTML) {
-    // Network-first: la última versión siempre que haya red.
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
-          return res;
-        })
-        .catch(() =>
-          caches.match(req).then((hit) => hit || caches.match("index.html"))
+  // Network-first para TODO lo propio: siempre la última versión
+  // publicada; guarda copia y cae al cache solo si no hay red.
+  e.respondWith(
+    fetch(req)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy));
+        return res;
+      })
+      .catch(() =>
+        caches.match(req).then(
+          (hit) => hit || (isHTML ? caches.match("index.html") : undefined)
         )
-    );
-  } else {
-    // Estáticos: cache-first y refresco en segundo plano.
-    e.respondWith(
-      caches.match(req).then(
-        (hit) =>
-          hit ||
-          fetch(req).then((res) => {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-            return res;
-          })
       )
-    );
-  }
+  );
 });

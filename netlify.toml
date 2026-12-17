@@ -6,3 +6,10 @@
 
 [build]
   publish = "."
+
+# El service worker debe revalidarse siempre, para que los cambios
+# de diseño lleguen rápido a los celulares ya instalados.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
